@@ -1,0 +1,22 @@
+[project]
+name = "ezamowienia-mcp"
+version = "0.1.0"
+description = "MCP server for public procurement notices from BZP (ezamowienia.gov.pl)"
+requires-python = ">=3.12"
+dependencies = ["mcp==2.3.0", "httpx==0.28.1"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+ezamowienia-mcp = "ezamowienia_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ezamowienia_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
